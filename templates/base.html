@@ -1,0 +1,70 @@
+<!doctype html>
+{% load static %}
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Читалка книг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  </head>
+  <body>
+    <header class="topbar py-2">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <a class="brand text-white text-decoration-none" href="/">Читалка</a>
+          <form class="d-flex ms-3" method="get" action="{{ request.path }}">
+            <input class="form-control search-input me-2" type="search" placeholder="Поиск книг, автора или описания" aria-label="Search" name="q" value="{{ q|default:'' }}">
+            <button class="btn btn-light" type="submit">Поиск</button>
+          </form>
+        </div>
+        <div>
+          <a href="/admin/" class="btn btn-outline-light btn-sm">Админка</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container container-app">
+      <div class="row">
+        <aside class="col-md-3 d-none d-md-block">
+          <div class="sidebar p-3 card">
+            <h5 class="mb-3">Разделы</h5>
+            <div class="d-grid gap-2">
+              <a class="btn btn-outline-primary" href="/">Книги</a>
+              <a class="btn btn-outline-primary" href="/?audio=1">Аудиокниги</a>
+              {% comment %} try to link to history category if present {% endcomment %}
+              {% for c in categories_list %}
+                {% if c.slug == 'history' %}
+                  <a class="btn btn-outline-primary" href="{% url 'category_books' c.slug %}">История</a>
+                {% endif %}
+              {% endfor %}
+              <a class="btn btn-success" href="{% url 'add_book' %}">+ Добавить книгу</a>
+            </div>
+            <hr>
+            <h6 class="mb-2">Все категории</h6>
+            <ul class="nav flex-column small">
+              <li class="nav-item"><a class="nav-link" href="/">Все книги</a></li>
+              {% for c in categories_list %}
+                <li class="nav-item">
+                  {% if c.slug %}
+                    <a class="nav-link" href="{% url 'category_books' c.slug %}">{{ c.name }}</a>
+                  {% else %}
+                    <span class="nav-link disabled">{{ c.name }}</span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </aside>
+
+        <main class="col-md-9">
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

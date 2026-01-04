@@ -1,0 +1,23 @@
+{% load static %}
+<div class="card-book d-flex align-items-center">
+  <div class="d-flex gap-3 p-3 align-items-center" style="width:100%">
+    <div style="flex:0 0 auto">
+      {% if book.cover and book.cover.url %}
+        <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover">
+      {% else %}
+        <img src="{% static 'images/placeholder.svg' %}" alt="{{ book.title }}" class="book-cover">
+      {% endif %}
+    </div>
+    <div style="flex:1 1 auto">
+      <h5 class="mb-1"><a href="{% url 'book_detail' book.slug %}" class="text-decoration-none">{{ book.title }}</a></h5>
+      <div class="meta mb-2">{{ book.author }} • {{ book.category.name }}</div>
+      <div class="text-muted">{{ book.description }}</div>
+    </div>
+    <div style="flex:0 0 120px;text-align:center">
+      {% if book.audio_file %}
+        <div class="mb-2"><span class="badge bg-success">Аудио</span></div>
+      {% endif %}
+      <a href="{% url 'book_detail' book.slug %}" class="btn btn-primary btn-sm">Открыть</a>
+    </div>
+  </div>
+</div>

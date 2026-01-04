@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <article>
+    <div class="card mb-4">
+      <div class="row g-0">
+        <div class="col-md-3 d-flex align-items-center justify-content-center p-3">
+          {% if book.cover and book.cover.url %}
+            <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover">
+          {% else %}
+            <img src="{% static 'images/placeholder.svg' %}" alt="{{ book.title }}" class="book-cover">
+          {% endif %}
+        </div>
+        <div class="col-md-9">
+          <div class="card-body">
+            <h1 class="h4 mb-1">{{ book.title }}</h1>
+            <p class="meta mb-2">{{ book.author }} • {{ book.category.name }}</p>
+            <p class="text-muted">{{ book.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-content mb-4">
+      {{ book.content|linebreaks }}
+    </div>
+
+    {% if book.audio_file %}
+      <div class="mb-3">
+        <h5>Аудиокнига</h5>
+        <audio controls preload="none" style="width:100%;">
+          <source src="{{ book.audio_file.url }}" type="audio/mpeg">
+          Ваш браузер не поддерживает элемент audio.
+        </audio>
+      </div>
+    {% endif %}
+  </article>
+{% endblock %}
